@@ -12,14 +12,14 @@ import java.util.ArrayList;
 
 public class Map extends JPanel {
     private ArrayList<Course> courses;
-    private ArrayList<JButton> buttons = new ArrayList<>();
 
-    private int BUTTON_HEIGHT = 36;
-    private int BUTTON_WIDTH = 90;
-    private int MARGIN = 20;
-    private int GAP_X = 20;
-    private int GAP_Y = 80;
-    private int GAP_ROW = 20;
+    private static final int BUTTON_HEIGHT = 36;
+    private static final int BUTTON_WIDTH = 90;
+    private static final int MARGIN = 20;
+    private static final int GAP_X = 20;
+    private static final int GAP_Y = 80;
+    private static final int GAP_ROW = 20;
+    private static final int NUM_BUTTON = 11;
     private int numRow3 = 0;
     private int numRow4 = 0;
 
@@ -38,43 +38,44 @@ public class Map extends JPanel {
         for (Course c : courses) {
             JButton button = new JButton(c.getCourseCode());
             String courseLevel = getCourseLevel(c.getCourseCode());
-            int start_X = 0;
-            int start_Y = 0;
+            int startX = 0;
+            int startY = 0;
             if (courseLevel.equals("1")) {
                 numButton100Courses++;
-                start_X = 20 + (numButton100Courses - 1) * 90;
-                start_Y = 20;
+                startX = MARGIN + (numButton100Courses - 1) * (BUTTON_WIDTH + GAP_X);
+                startY = 20;
             } else if (courseLevel.equals("2")) {
                 numButton200Courses++;
-                start_X = 20 + (numButton200Courses - 1) * 90;
-                start_Y = 136;
+                startX = MARGIN + (numButton200Courses - 1) * (BUTTON_WIDTH + GAP_X);
+                startY = 136;
             } else if (courseLevel.equals("3")) {
                 numButton300Courses++;
                 if (numButton300Courses > 11) {
                     numButton300Courses = 1;
                     numRow3++;
                 }
-                start_X = 20 + (numButton300Courses - 1) * 90;
-                start_Y = 252 + numRow3 * 56;
+                startX = MARGIN + (numButton300Courses - 1) * (BUTTON_WIDTH + GAP_X);
+                startY = 252 + numRow3 * (BUTTON_HEIGHT + GAP_ROW);
             } else if (courseLevel.equals("4")) {
                 numButton400Courses++;
                 if (numButton400Courses > 11) {
                     numButton400Courses = 1;
                     numRow4++;
                 }
-                start_X = 20 + (numButton400Courses - 1) * 90;
-                start_Y = 480 + numRow4 * 56;
+                startX = MARGIN + (numButton400Courses - 1) * (BUTTON_WIDTH + GAP_X);
+                startY = 480 + numRow4 * (BUTTON_HEIGHT + GAP_ROW);
             } else {
                 numButton500Courses++;
-                start_X = 20 + (numButton500Courses - 1) * 90;
-                start_Y = 708;
+                startX = MARGIN + (numButton500Courses - 1) * (BUTTON_WIDTH + GAP_X);
+                startY = 708;
             }
 
-            button.setBounds(start_X, start_Y, BUTTON_WIDTH, BUTTON_HEIGHT);
+            button.setBounds(startX, startY, BUTTON_WIDTH, BUTTON_HEIGHT);
             add(button);
-            buttons.add(button);
-            setPreferredSize(new Dimension(MARGIN + 11 * (BUTTON_WIDTH + GAP_X), 764));
+            setPreferredSize(new Dimension(MARGIN + NUM_BUTTON * (BUTTON_WIDTH + GAP_X), 764));
 
+            // Whenever a button associated with a course is clicked, the map shows the
+            // information about the course.
             button.addActionListener(e -> {
                 JTextArea textArea = new JTextArea(c.toString());
                 JScrollPane scrollable = new JScrollPane(textArea);

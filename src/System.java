@@ -12,396 +12,166 @@ public class System {
         private ArrayList<TrackConcentration> listTrack = new ArrayList<TrackConcentration>();
 
         void main() {
-                // Set Up Course
-                /**
-                 * Course #0
-                 */
+                setUpCourses();
+                setUpTrack();
+                terminalInteraction();
+        }
+
+        // This method set up the CS, Math, Stat, Ece and IE courses that are available
+        // for a CS degree
+        public void setUpCourses() {
                 listCourses.add(new Course("CS180", "Problem Solving And Object-Oriented Programming", 4, null));
-                /**
-                 * Course #1
-                 */
                 listCourses.add(new Course("CS182", "Foundations of Computer Science", 3,
                                 new Course[] { listCourses.get(0) }));
-                /**
-                 * Course #2
-                 */
                 listCourses.add(new Course("CS193", "Tools", 1, null));
-                /**
-                 * Course #3
-                 */
                 listCourses.add(new Course("CS240", "Programming in C", 3,
                                 new Course[] { listCourses.get(0) }));
-                /**
-                 * Course #4
-                 */
                 listCourses.add(new Course("CS250", "Computer Architecture", 4,
                                 new Course[] { listCourses.get(1), listCourses.get(3) }));
-                /**
-                 * Course #5
-                 */
                 listCourses.add(new Course("CS251", "Data Structures and Algorithm", 3,
                                 new Course[] { listCourses.get(1), listCourses.get(3) }));
-                /**
-                 * Course #6
-                 */
                 listCourses.add(new Course("CS252", "System Programming", 4,
                                 new Course[] { listCourses.get(4), listCourses.get(5) }));
-                /**
-                 * Course #7
-                 */
                 listCourses.add(new Course("CS243", "Artificial Intelligence Basics", 3,
                                 new Course[] { listCourses.get(0), listCourses.get(1) }));
-                /**
-                 * Course #8
-                 */
                 listCourses.add(new Course("CS38003", "Python Programming", 1,
                                 new Course[] { listCourses.get(0) }));
-                /**
-                 * Course #9
-                 */
                 listCourses.add(new Course("CS253", "Data Structures and Algorithm for DS/AI", 3,
                                 new Course[] { listCourses.get(0), listCourses.get(1), listCourses.get(8) }));
-                /**
-                 * Course #10
-                 */
                 listCourses.add(new Course("CS307", "Software Engineering I", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #11
-                 */
                 listCourses.add(new Course("CS381", "Introduction To The Analysis Of Algorithms", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #12
-                 */
                 listCourses.add(new Course("CS348", "Information Systems", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #13
-                 */
                 listCourses.add(new Course("CS351", "Cloud Computing", 3,
                                 new Course[] { listCourses.get(6) }));
-                /**
-                 * Course #14
-                 */
                 listCourses.add(new Course("CS352", "Compilers: Principles And Practice", 3,
                                 new Course[] { listCourses.get(6) }));
-                /**
-                 * Course #15
-                 */
                 listCourses.add(new Course("CS353", "Principles Of Concurrency And Parallelism", 3,
                                 new Course[] { listCourses.get(14) }));
-                /**
-                 * Course #16
-                 */
                 listCourses.add(new Course("CS354", "Operating Systems", 3,
                                 new Course[] { listCourses.get(6) }));
-                /**
-                 * Course #17
-                 */
                 listCourses.add(new Course("CS355", "Introduction To Cryptography", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #18
-                 */
                 listCourses.add(new Course("CS373", "Data Mining And Machine Learning", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #19
-                 */
                 listCourses.add(new Course("CS38001", "C++ Programming", 3,
                                 new Course[] { listCourses.get(3) }));
-                /**
-                 * Course #20
-                 */
                 listCourses.add(new Course("CS38002", "Advanced Java Programming", 3,
                                 new Course[] { listCourses.get(0) }));
-                /**
-                 * Course #21
-                 */
                 listCourses.add(new Course("CS211", "Competitive Programming I", 2,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #22
-                 */
                 listCourses.add(new Course("CS311", "Competitive Programming II", 2,
                                 new Course[] { listCourses.get(21) }));
-                /**
-                 * Course #23
-                 */
                 listCourses.add(new Course("CS411", "Competitive Programming III", 2,
                                 new Course[] { listCourses.get(22) }));
-                /**
-                 * Course #24
-                 */
                 listCourses.add(new Course("CS407", "Software Engineering Senior Project", 3,
                                 new Course[] { listCourses.get(10) }));
-                /**
-                 * Course #25
-                 */
                 listCourses.add(new Course("CS408", "Software Testing", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #26
-                 */
                 listCourses.add(new Course("CS422", "Computer Networks", 3,
                                 new Course[] { listCourses.get(16) }));
-                /**
-                 * Course #27
-                 */
                 listCourses.add(new Course("CS426", "Computer Security", 3,
                                 new Course[] { listCourses.get(16) }));
-                /**
-                 * Course #28
-                 */
                 listCourses.add(new Course("CS334", "Fundamentals of Computer Graphics", 3,
                                 new Course[] { listCourses.get(3) }));
-                /**
-                 * Course #29
-                 */
                 listCourses.add(new Course("CS439", "Introduction To Data Visualization", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #30
-                 */
                 listCourses.add(new Course("CS440-NF", "Large Scale Data Analytics", 3,
                                 new Course[] { listCourses.get(18) }));
-                /**
-                 * Course #31
-                 */
                 listCourses.add(new Course("CS441", "Data Science Capstone", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #32
-                 */
                 listCourses.add(new Course("CS448", "Introduction To Relational Database Systems", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #33
-                 */
                 listCourses.add(new Course("CS456", "Programming Languages", 3,
                                 new Course[] { listCourses.get(14) }));
-                /**
-                 * Course #34
-                 */
                 listCourses.add(new Course("CS458", "Introduction To Robotics", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #35
-                 */
                 listCourses.add(new Course("CS471", "Introduction To Artificial Intelligence", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #36
-                 */
                 listCourses.add(new Course("CS473", "Web Information Search And Management", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #37
-                 */
                 listCourses.add(new Course("CS475", "Human-Computer Interaction", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #38
-                 */
                 listCourses.add(new Course("CS476", "Artificial Intelligence Capstone", 3,
                                 new Course[] { listCourses.get(5) }));
-                /**
-                 * Course #39
-                 */
                 listCourses.add(new Course("CS477", "Natural Language Processing", 3,
                                 new Course[] { listCourses.get(5), listCourses.get(18) }));
-                /**
-                 * Course #40
-                 */
                 listCourses.add(new Course("CS478", "Introduction To Bioinformatics", 3,
                                 new Course[] { listCourses.get(0) }));
-                /**
-                 * Course #41
-                 */
                 listCourses.add(new Course("CS483", "Introduction To The Theory Of Computation", 3,
                                 new Course[] { listCourses.get(11) }));
-                /**
-                 * Course #42
-                 */
                 listCourses.add(new Course("CS489", "Embedded Systems", 3,
                                 new Course[] { listCourses.get(6) }));
-                /**
-                 * Course #43
-                 */
                 listCourses.add(new Course("CS434", "Advanced Computer Graphics", 3,
                                 new Course[] { listCourses.get(28) }));
-                /**
-                 * Course #44
-                 */
                 listCourses.add(new Course("CS314", "Numerical Methods", 3,
                                 new Course[] { listCourses.get(0) }));
-                /**
-                 * Course #45
-                 */
                 listCourses.add(new Course("CS361", "Great Issues In Computer Science", 3, null));
-                /**
-                 * Course #46
-                 */
                 listCourses.add(new Course("STAT350", "Introduction to Statistics", 3, null));
-                /**
-                 * Course #47
-                 */
                 listCourses.add(new Course("STAT511", "Statistical Methods", 3, null));
-                /**
-                 * Course #48
-                 */
                 listCourses.add(new Course("STAT512", "Applied Regression Analysis", 3,
                                 new Course[] { listCourses.get(47) }));
-                /**
-                 * Course #49
-                 */
                 listCourses.add(new Course("MA165", "Analytic Geometry And Calculus I", 4, null));
-                /**
-                 * Course #50
-                 */
                 listCourses.add(new Course("MA166", "Analytic Geometry And Calculus II", 4,
                                 new Course[] { listCourses.get(49) }));
-                /**
-                 * Course #51
-                 */
                 listCourses.add(new Course("MA261", "Multivariable Calculus", 3,
                                 new Course[] { listCourses.get(50) }));
-                /**
-                 * Course #52
-                 */
                 listCourses.add(new Course("MA262", "Linear Algebra And Differential Equations", 4,
                                 new Course[] { listCourses.get(51) }));
-                /**
-                 * Course #53
-                 */
                 listCourses.add(new Course("MA265", "Linear Algebra", 3,
                                 new Course[] { listCourses.get(51) }));
-                /**
-                 * Course #54
-                 */
                 listCourses.add(new Course("MA351", "Elementary Linear Algebra", 3,
                                 new Course[] { listCourses.get(51) }));
-                /**
-                 * Course #55
-                 */
                 listCourses.add(new Course("MA266", "Ordinary Differential Equations", 3,
                                 new Course[] { listCourses.get(51) }));
-                /**
-                 * Course #56
-                 */
                 listCourses.add(new Course("STAT416", "Probability", 3,
                                 new Course[] { listCourses.get(51) }));
-                /**
-                 * Course #57
-                 */
                 listCourses.add(new Course("STAT417", "Statistical Theory", 3,
                                 new Course[] { listCourses.get(56) }));
-                /**
-                 * Course #58
-                 */
                 listCourses.add(new Course("CS440", "Large Scale Data Analytics", 3,
                                 new Course[] { listCourses.get(18), listCourses.get(57) }));
-                /**
-                 * Course #59
-                 */
                 listCourses.add(new Course("MA385", "Introduction to Logic", 3,
                                 new Course[] { listCourses.get(51) }));
-                /**
-                 * Course #60
-                 */
                 listCourses.add(new Course("MA453", "Elements of Algebra I", 3,
                                 new Course[] { listCourses.get(53) }));
-                /**
-                 * Course #61
-                 */
                 listCourses.add(new Course("CS577", "Natural Language Processing", 3,
                                 new Course[] { listCourses.get(5), listCourses.get(51), listCourses.get(18) }));
-                /**
-                 * Course #62
-                 */
                 listCourses.add(new Course("CS578", "Statistical Machine Learning", 3, null));
-                /**
-                 * Course #63
-                 */
                 listCourses.add(new Course("MA421", "Linear Programming And Optimization Techniques", 3,
                                 new Course[] { listCourses.get(53) }));
-                /**
-                 * Course #64
-                 */
                 listCourses.add(new Course("MA362", "Topics In Vector Calculus", 3,
                                 new Course[] { listCourses.get(51), listCourses.get(53) }));
-                /**
-                 * Course #65
-                 */
                 listCourses.add(new Course("MA366", "Ordinary Differential Equations", 4,
                                 new Course[] { listCourses.get(53) }));
-                /**
-                 * Course #66
-                 */
                 listCourses.add(new Course("MA341", "Foundations Of Analysis", 3,
                                 new Course[] { listCourses.get(51) }));
-                /**
-                 * Course #67
-                 */
                 listCourses.add(new Course("MA35301", "Linear Algebra II", 3,
                                 new Course[] { listCourses.get(53) }));
-                /**
-                 * Course #68
-                 */
                 listCourses.add(new Course("MA440", "Honors Real Analysis I", 3,
                                 new Course[] { listCourses.get(67) }));
-                /**
-                 * Course #69
-                 */
                 listCourses.add(new Course("CS510", "Software Engineering", 3, null));
-                /**
-                 * Course #70
-                 */
                 listCourses.add(new Course("CS514", "Numerical Analysis", 3,
                                 new Course[] { listCourses.get(44) }));
-                /**
-                 * Course #71
-                 */
                 listCourses.add(new Course("CS515", "Numerical Linear Algebra", 3, null));
-                /**
-                 * Course #72
-                 */
                 listCourses.add(new Course("CS520", "Computational Methods In Optimization", 3,
                                 new Course[] { listCourses.get(71) }));
-                /**
-                 * Course #73
-                 */
                 listCourses.add(new Course("CS525", "Parallel Computing", 3, null));
-                /**
-                 * Course #74
-                 */
                 listCourses.add(new Course("CS560", "Reasoning About Programs", 3,
                                 new Course[] { listCourses.get(1), listCourses.get(5) }));
-                /**
-                 * Course #75
-                 */
                 listCourses.add(new Course("CS539", "Extended Reality: Principles And Applications", 3, null));
-                /**
-                 * Course #76
-                 */
                 listCourses.add(new Course("ECE301", "Signals And Systems", 3, null));
-                /**
-                 * Course #77
-                 */
                 listCourses.add(new Course("IE336", "Operations Research - Stochastic Models", 3, null));
-                /**
-                 * Course #78
-                 */
                 listCourses.add(new Course("IE335", "Operations Research - Optimization", 3, null));
-
                 listCourses.get(11).setPrerequisite(new Course[] { listCourses.get(5), listCourses.get(51) });
                 listCourses.get(44).setPrerequisite(new Course[] { listCourses.get(0), listCourses.get(53) });
                 listCourses.get(28).setPrerequisite(new Course[] { listCourses.get(3), listCourses.get(53) });
                 listCourses.get(18).setPrerequisite(new Course[] { listCourses.get(5), listCourses.get(46) });
+        }
 
-                // Set Up Track
-
+        // The method set up CS track
+        public void setUpTrack() {
                 listTrack.add(new TrackConcentration("CSE", "Computational Science and Engineering",
                                 new Object[] { listCourses.get(44), listCourses.get(11),
                                                 new Object[] { listCourses.get(55), listCourses.get(65), "or" },
@@ -518,11 +288,12 @@ public class System {
                                                 listCourses.get(11), listCourses.get(27), listCourses.get(32),
                                                 listCourses.get(33), listCourses.get(42), listCourses.get(75)
                                 }));
+        }
 
-                // Interaction in terminal
-
-                IO.println(
-                                "⋆.˚ ─────────୨ৎ──────── ⋆.˚Welcome to the Purdue University Computer Science⋆.˚ ─────────୨ৎ──────── ⋆.˚");
+        // This method takes in the user's input and determine what would be the outcome
+        // accordingly.
+        public void terminalInteraction() {
+                IO.println("⋆.˚ ─────────୨ৎ──────── ⋆.˚Welcome to the Purdue University Computer Science⋆.˚ ─────────୨ৎ──────── ⋆.˚");
                 IO.println("What do you want to find information about?\n"
                                 + "To find information about courses, type in 1\n"
                                 + "To find information about different CS tracks, type in 2\n"
@@ -536,7 +307,7 @@ public class System {
                         if (request.equals("1")) {
                                 IO.println("To find information about Purdue CS courses, type in below the course code. The course code should be in the form CS###\n"
                                                 + "if the course has two ending 0s, and CS##### if the course does not have two ending 0s\n"
-                                                + "To find information about Purdue Statisitcs courses that CS applied, the course code should be in the form STAT###.\n"
+                                                + "To find information about Purdue Statistics courses that CS applied, the course code should be in the form STAT###.\n"
                                                 + "To find information about Purdue Math courses that CS applied, the course code should be in the form MA###.\n"
                                                 + "if the course has two ending 0s, and MA##### if the course does not have two ending 0s\n"
                                                 + "To find information about Purdue Industrial Engineering courses that CS applied, the course code should be in the form IE###.\n"
@@ -581,7 +352,7 @@ public class System {
                                 IO.println("\n");
 
                                 while (!input.equals("Exit mode")) {
-                                        IO.println(reform(getAllCourse(input)));
+                                        IO.println(reformString(getAllCourse(input)));
                                         IO.println("\n");
                                         input = IO.readln("What course do you want to search? ");
                                         IO.println("\n");
@@ -599,7 +370,7 @@ public class System {
                         IO.println("What do you want to find information about?\n"
                                         + "To find information about courses, type in 1\n"
                                         + "To find information about different CS tracks, type in 2\n"
-                                        + "To check the eligibity of your list of courses, type in 3\n"
+                                        + "To view the list of courses you need to take before taking a certain course, type in 3\n"
                                         + "To view the tracks in a map, type in 4\n"
                                         + "To exit, type in \"Exit\"\n");
                         request = IO.readln("What do you want to find information about? ");
@@ -690,9 +461,8 @@ public class System {
                 return output;
         }
 
-        // This class reform the output from the method getAllCourses for visualization
-        // yeild only
-        public String reform(String input) {
+        // This class reform the output from the method getAllCourses
+        public String reformString(String input) {
                 String[] listWord = input.split(",");
                 String output = "";
                 for (int i = 0; i < listWord.length; i++) {

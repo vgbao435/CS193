@@ -8,7 +8,6 @@ public class Course {
     private int credit;
     private Course[] prerequisite;
 
-    // Construct a course
     public Course(String courseCode, String courseName, int credit, Course[] prerequisite) {
         this.courseCode = courseCode;
         this.courseName = courseName;
