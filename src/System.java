@@ -2,6 +2,10 @@ package CS193.src;
 
 import java.util.ArrayList;
 
+import javax.swing.JFrame;
+import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
+
 public class System {
 
         private ArrayList<Course> listCourses = new ArrayList<>();
@@ -619,7 +623,13 @@ public class System {
                                         IO.println("\n");
                                 }
                         } else if (request.equals("4")) {
-
+                                SwingUtilities.invokeLater(() -> {
+                                        JFrame frame = new JFrame("Purdue CS Course Map");
+                                        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                                        frame.add(new JScrollPane(new Map(listCourses)));
+                                        frame.setSize(1500, 700);
+                                        frame.setVisible(true);
+                                });
                         }
 
                         IO.println("What do you want to find information about?\n"

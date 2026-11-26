@@ -41,7 +41,7 @@ Features you haven't built yet but plan to (pull these from your
 - [X] Include basic information retrieved from Purdue website about the courses.
 - [X] Include different information about difference CS concentrations.
 - [X] Build a function that finds all the courses needed to learn to reach a course.
-- [ ] Clickable JFrame map of courses
+- [X] Clickable JFrame map of courses
 - [X] Add MATH and STAT courses, beside CS courses
 - [ ] Improve the User Interface, starting to look for new utilities for version 3.0
 
