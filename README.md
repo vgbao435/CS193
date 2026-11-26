@@ -31,10 +31,11 @@ javac -d out src/*.java
 java -cp out System
 ```
 
-## Roadmap
+## Caution
 
-Features you haven't built yet but plan to (pull these from your
-"Schedule" quadrant in the Eisenhower Matrix).
+The filepath in the Course.java and TrackConcentration.java is build based on the owner's filepath. When you use it on your own device, make sure to change it accordingly, or else it would not work as intended.
+
+## Roadmap
 
 - [X] Course.java function without compile error or logic error. Build the first Course object CS 180.
 - [X] Build multi courses in System.java and build a prerequisite system.

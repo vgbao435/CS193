@@ -3,8 +3,6 @@ package CS193.src;
 import java.io.*;
 
 public class Course {
-    // Store name of Course, including a course code, a course name, the number of
-    // credit and the list of prerequisite
     private String courseCode;
     private String courseName;
     private int credit;
@@ -20,14 +18,6 @@ public class Course {
 
     public String getCourseCode() {
         return courseCode;
-    }
-
-    public String getCourseName() {
-        return courseName;
-    }
-
-    public int getCredit() {
-        return credit;
     }
 
     public Course[] getPrerequisite() {
@@ -51,7 +41,7 @@ public class Course {
         String information = "";
 
         try {
-            // Change your path in the pathfile below
+            // Change your path in the pathfile below to be able to use the course.csv file
             BufferedReader br = new BufferedReader(
                     new FileReader("/Users/vugiabao/Developer/Code/python-project/CS193/course.csv"));
             String line = "";

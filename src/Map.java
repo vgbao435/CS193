@@ -20,7 +20,6 @@ public class Map extends JPanel {
     private int GAP_X = 20;
     private int GAP_Y = 80;
     private int GAP_ROW = 20;
-    private int MAX_BUTTON = 11;
     private int numRow3 = 0;
     private int numRow4 = 0;
 
@@ -29,7 +28,6 @@ public class Map extends JPanel {
     private int numButton300Courses = 0;
     private int numButton400Courses = 0;
     private int numButton500Courses = 0;
-    private Course course = null;
 
     public Map(ArrayList<Course> courses) {
 

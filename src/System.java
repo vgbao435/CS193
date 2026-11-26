@@ -11,9 +11,8 @@ public class System {
         private ArrayList<Course> listCourses = new ArrayList<>();
         private ArrayList<TrackConcentration> listTrack = new ArrayList<TrackConcentration>();
 
-        // Set up and manage terminal activities
         void main() {
-                // _____________________________ Set Up Course_______________________________//
+                // Set Up Course
                 /**
                  * Course #0
                  */
@@ -401,16 +400,8 @@ public class System {
                 listCourses.get(28).setPrerequisite(new Course[] { listCourses.get(3), listCourses.get(53) });
                 listCourses.get(18).setPrerequisite(new Course[] { listCourses.get(5), listCourses.get(46) });
 
-                // _____________________________ Set Up Track_______________________________//
+                // Set Up Track
 
-                // CSE, CGV, SWS, SWE, Security, PL, MI, FCS has the same structure
-                // DBIS
-
-                // Required: CS 314 && CS 381 && (MA 266 || MA 366) && (CS 373 || CS 473 || CS
-                // 478 || ECE 301 || IE 336)
-                // && (CS 352 || CS 353 || CS 354)
-                // Selectives: CS 307, CS 422, CS 456, CS 458, CS 471, CS 483, CS 514, CS 515,
-                // CS 520, CS 525, IE 335
                 listTrack.add(new TrackConcentration("CSE", "Computational Science and Engineering",
                                 new Object[] { listCourses.get(44), listCourses.get(11),
                                                 new Object[] { listCourses.get(55), listCourses.get(65), "or" },
@@ -426,10 +417,6 @@ public class System {
                                                 listCourses.get(73), listCourses.get(78)
                                 }));
 
-                // Required: (CS 314 || STAT 416) && ( CS 334 || CS 439 || CS 458 || CS 475) &&
-                // (CS 373 || CS 471)
-                // Selectives: CS334, CS 352, CS 354, CS 373, CS 381, CS 422, CS 434, CS 439, CS
-                // 456, CS 458, CS 471, CS 475, MA 341, MA 440
                 listTrack.add(new TrackConcentration("CGV", "Visual Computing",
                                 new Object[] { new Object[] { listCourses.get(44), listCourses.get(56), "or" },
                                                 new Object[] { listCourses.get(28), listCourses.get(29),
@@ -442,9 +429,6 @@ public class System {
                                                 listCourses.get(34), listCourses.get(35), listCourses.get(37)
                                 }));
 
-                // Required: CS 348 && CS 381 && CS 448 $$ (CS 373 || CS 473)
-                // Selectives: (CS 352 || CS 353 || CS 354) && (CS 355 || CS 426) && (CS 373 ||
-                // CS 422 || CS 471 || CS 473 || CS 478 || CS 483)
                 listTrack.add(new TrackConcentration("DBIS", "Database and Information Systems Track",
                                 new Object[] { listCourses.get(12), listCourses.get(11), listCourses.get(42),
                                                 new Object[] { listCourses.get(18), listCourses.get(36), "or" }
@@ -461,10 +445,6 @@ public class System {
                                                 }
                                 }));
 
-                // Required: CS 381 && (CS 352 || CS 354) && (CS 373 || CS 471)
-                // Option: (CS 311 && CS 411), CS 314, CS 334, CS 353, CS 355, CS 448, CS 456,
-                // CS 458, CS 483,
-                // (MA 341 || MA 35301 || MA 362 || MA 366 || MA 385 || MA 421 || MA 453)
                 listTrack.add(new TrackConcentration("FCS", "Algorithmic Foundations",
                                 new Object[] { listCourses.get(11),
                                                 new Object[] { listCourses.get(14), listCourses.get(16), "or" },
@@ -481,10 +461,6 @@ public class System {
                                                                 listCourses.get(60), "or" }
                                 }));
 
-                // Required: CS 373 && CS 381 && (CS 471 || CS 473) && (STAT 416 || STAT 512)
-                // Selectives: (CS 311 && CS 411), CS 314, CS 348, CS 352, CS 448, CS 456, CS
-                // 458, CS 471, CS 473, CS 483, (CS 439 || CS 440 || CS 475), (CS 477 || CS
-                // 577), CS 578
                 listTrack.add(new TrackConcentration("MI", "Machine Intelligence",
                                 new Object[] { listCourses.get(18), listCourses.get(11),
                                                 new Object[] { listCourses.get(35), listCourses.get(36), "or" },
@@ -500,9 +476,6 @@ public class System {
                                                 listCourses.get(62)
                                 }));
 
-                // Required: CS 352 && CS 354 && CS 456
-                // Selectives: (CS 307 || CS 408), (CS 348 || CS 448), CS 353, CS 381, CS 426,
-                // CS 483, CS 560, (MA 385 || MA 453)
                 listTrack.add(new TrackConcentration("PL", "Programming Language",
                                 new Object[] { listCourses.get(14), listCourses.get(16), listCourses.get(33) },
                                 new Object[] { new Object[] { listCourses.get(10), listCourses.get(25), "or" },
@@ -512,9 +485,6 @@ public class System {
                                                 new Object[] { listCourses.get(59), listCourses.get(60), "or" }
                                 }));
 
-                // Required: CS 354 && CS 355 && CS 426
-                // Selectives: (CS 307 || CS 408), (CS 348 || CS 448 || CS 473), CS 352, (CS 353
-                // || CS 456), (CS 373 || CS 471), CS 381, CS 422, CS 489
                 listTrack.add(new TrackConcentration("Security", "Security",
                                 new Object[] { listCourses.get(16), listCourses.get(17), listCourses.get(27) },
                                 new Object[] { new Object[] { listCourses.get(10), listCourses.get(25), "or" },
@@ -526,9 +496,6 @@ public class System {
                                                 listCourses.get(11), listCourses.get(26), listCourses.get(42)
                                 }));
 
-                // Required: CS 307 && (CS 352 || CS 354) && CS 381 && CS 408 && CS 407
-                // Selectives: (CS 311 && CS 411), CS 348, CS 351, CS 352, CS 353, CS 354, CS
-                // 373, CS 422, CS 426, CS 448, CS 456, CS 473, CS 489, CS 510
                 listTrack.add(new TrackConcentration("SWE", "Software Engineering",
                                 new Object[] { listCourses.get(10),
                                                 new Object[] { listCourses.get(14), listCourses.get(16), "or" },
@@ -542,9 +509,6 @@ public class System {
                                                 listCourses.get(69)
                                 }));
 
-                // Required: CS 352 && CS 354 && CS 422
-                // Selectives: CS 307, (CS 311 && CS 411), CS 334, CS 351, CS 353, CS 381, CS
-                // 426, CS 448, CS 456, CS 489, CS 539
                 listTrack.add(new TrackConcentration("SSW", "Systems Software",
                                 new Object[] { listCourses.get(14), listCourses.get(16), listCourses.get(26)
                                 },
@@ -555,7 +519,7 @@ public class System {
                                                 listCourses.get(33), listCourses.get(42), listCourses.get(75)
                                 }));
 
-                // _____________________________ Information _______________________________//
+                // Interaction in terminal
 
                 IO.println(
                                 "⋆.˚ ─────────୨ৎ──────── ⋆.˚Welcome to the Purdue University Computer Science⋆.˚ ─────────୨ৎ──────── ⋆.˚");
@@ -683,7 +647,8 @@ public class System {
                 }
         }
 
-        // This method find all the CS classes need to take. If none, return null.
+        // This method find all the CS classes need to take to reach a certain class. If
+        // none, return null.
         public String getAllCourse(String courseCode) {
 
                 int coursePosition = -1;
@@ -725,6 +690,8 @@ public class System {
                 return output;
         }
 
+        // This class reform the output from the method getAllCourses for visualization
+        // yeild only
         public String reform(String input) {
                 String[] listWord = input.split(",");
                 String output = "";

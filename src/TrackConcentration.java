@@ -25,7 +25,7 @@ public class TrackConcentration {
         String optionalString = "";
 
         try {
-            // Change your path in the pathfile below
+            // Change your path in the pathfile below to be able to use the track.csv file
             BufferedReader br = new BufferedReader(
                     new FileReader("/Users/vugiabao/Developer/Code/python-project/CS193/track.csv"));
             String line = "";
@@ -168,23 +168,5 @@ public class TrackConcentration {
 
     public String getTrackCode() {
         return trackCode;
-    }
-
-    public String getTrackName() {
-        return trackName;
-    }
-
-    public boolean checkEligibity(Course[] course) {
-        boolean foundation = checkFoundation(course);
-
-        if (foundation) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public boolean checkFoundation(Course[] course) {
-        return true;
     }
 }
