@@ -1,6 +1,6 @@
-# Computer Science Interactive Flowchart
+# Computer Science Interactive Map
 
-This is a flowchart that allows the user to interact with the Computer Science current courses at Purdue.
+My project allow user to search the information about CS courses and tracks through terminal or an interactive map.
 
 ## The Problem
 
@@ -46,20 +46,29 @@ java -cp out CS193.src.System
 
 ## Example run
 
-The terminal will greet you with the following script:
-
+```
 ⋆.˚ ─────────୨ৎ──────── ⋆.˚Welcome to the Purdue University Computer Science⋆.˚ ─────────୨ৎ──────── ⋆.˚
 What do you want to find information about?
 To find information about courses, type in 1
 To find information about different CS tracks, type in 2
-To find the courses you need to take taking a certain course, type in 3
+To find the courses you need to take before taking a certain course, type in 3
 To view the courses in a map, type in 4
 To exit, type in "Exit"
+```
 
-What do you want to find information about? 
+| Option | What it does | 
+|:---:|---|
+| `1` | Shows information about a course |
+| `2` | Shows the information of a CS track | 
+| `3` | Lists every course needed before a course |
+| `4` | Opens the clickable course map |
+| `Exit` | Closes the program | 
 
-Read through the options and choose the the option you think would solve your problem. For example, if I want to search information about course CS25100, I will type in 1 and hit enter. After each option, there will be a description on how to type in the input. For option 4, no input is needed, therefore there will be no description for this option.
+Each option prints instructions for its input first, so read them before typing. Type `Exit mode` to return to the menu.
 
+For example, if you want to find the information about the course CS251, type 1, and then type CS251
+
+```
 What do you want to find information about? 1
 
 To find information about Purdue CS courses, type in below the course code. The course code should be in the form __###
@@ -75,12 +84,13 @@ Course: CS251
 Content: Data Structures and Algorithm
 Number of credit hours: 3
 Information: Running time analysis of algorithms and their implementations, one-dimensional data structures, trees, heaps, additional sorting algorithms,
-binary search trees, hash tables, graphs, directed graphs, weighted graph algorithms, additional topics. 
-List of prerequisites: CS182 CS240 
+binary search trees, hash tables, graphs, directed graphs, weighted graph algorithms, additional topics.
+List of prerequisites: CS182 CS240
+```
 
-That should be the output. The system also handle faulty course code, in case you type in the wrong input, instead of crashing. Each mode will have a description, and it's important that you read through the description before typing in the input. 
+If you type a course code that doesn't exist, the program tells you so and lets you try again instead of crashing.
 
-For the updated version, you should be able to view MATH course and STAT course as well, but since this programme is primarily for CS courses, not all the STAT and MATH courses are available, only those that contribute to the CS degree count.
+Math and Statistics courses are included too, but only those that count toward the CS degree, since the program focuses on CS courses.
 
 ## Roadmap
 
@@ -91,11 +101,11 @@ For the updated version, you should be able to view MATH course and STAT course 
 - [X] Build a function that finds all the courses needed to learn to reach a course.
 - [X] Clickable JFrame map of courses
 - [X] Add MATH and STAT courses, beside CS courses
-- [ ] Improve the User Interface, starting to look for new utilities for version 3.0
+- [ ] Improve the User Interface, looking into new problems in researching CS tracks.
 
 ## Demo
 
-Video link: 
+Video link: https://www.youtube.com/watch?v=prLHErwzEqs
 
 ## Author
 
