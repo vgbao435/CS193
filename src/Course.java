@@ -40,9 +40,7 @@ public class Course {
         String information = "";
 
         try {
-            // Change your path in the pathfile below to be able to use the course.csv file
-            BufferedReader br = new BufferedReader(
-                    new FileReader("/Users/vugiabao/Developer/Code/python-project/CS193/course.csv"));
+            BufferedReader br = new BufferedReader(new FileReader("course.csv"));
             String line = "";
 
             while ((line = br.readLine()) != null) {

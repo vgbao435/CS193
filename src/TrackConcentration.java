@@ -25,9 +25,7 @@ public class TrackConcentration {
         String optionalString = "";
 
         try {
-            // Change your path in the pathfile below to be able to use the track.csv file
-            BufferedReader br = new BufferedReader(
-                    new FileReader("/Users/vugiabao/Developer/Code/python-project/CS193/track.csv"));
+            BufferedReader br = new BufferedReader(new FileReader("track.csv"));
             String line = "";
 
             while ((line = br.readLine()) != null) {
@@ -46,6 +44,8 @@ public class TrackConcentration {
 
         }
 
+        // CGV, MI, SSW, SWE, Security, PL, CSE and FCS has the same track set up. DBIS
+        // has different set up.
         if (trackCode.equals("CGV")
                 || trackCode.equals("MI")
                 || trackCode.equals("SSW")
@@ -159,9 +159,9 @@ public class TrackConcentration {
             return ("⋆.˚ ─────────୨ৎ──────── ⋆.˚" + "\n"
                     + "Track: " + trackName + " (" + trackCode + ")" + "\n"
                     + "Information: " + information + "\n"
-                    + "Required courses: " + "CS 348 and CS 381 and CS 448 and (CS 373 or CS 473)" + "\n"
+                    + "Required courses: " + "CS348 and CS381 and CS448 and (CS373 or CS473)" + "\n"
                     + "Electives: "
-                    + "(CS 352 or CS 353 or CS 354) and (CS 355 or CS 426) and (CS 373 or CS 422 or CS 471 or CS 473 or CS 478 or CS 483)");
+                    + "(CS352 or CS353 or CS354) and (CS355 or CS426) and (CS373 or CS422 or CS471 or CS473 or CS478 or CS483)");
 
         }
     }

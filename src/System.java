@@ -297,7 +297,7 @@ public class System {
                 IO.println("What do you want to find information about?\n"
                                 + "To find information about courses, type in 1\n"
                                 + "To find information about different CS tracks, type in 2\n"
-                                + "To find the courses you need to take, type in 3\n"
+                                + "To find the courses you need to take taking a certain course, type in 3\n"
                                 + "To view the courses in a map, type in 4\n"
                                 + "To exit, type in \"Exit\"\n");
                 String request = IO.readln("What do you want to find information about? ");
@@ -305,16 +305,11 @@ public class System {
 
                 while (!request.equals("Exit")) {
                         if (request.equals("1")) {
-                                IO.println("To find information about Purdue CS courses, type in below the course code. The course code should be in the form CS###\n"
-                                                + "if the course has two ending 0s, and CS##### if the course does not have two ending 0s\n"
-                                                + "To find information about Purdue Statistics courses that CS applied, the course code should be in the form STAT###.\n"
-                                                + "To find information about Purdue Math courses that CS applied, the course code should be in the form MA###.\n"
-                                                + "if the course has two ending 0s, and MA##### if the course does not have two ending 0s\n"
-                                                + "To find information about Purdue Industrial Engineering courses that CS applied, the course code should be in the form IE###.\n"
-                                                + "To find information about Purdue Electrical and Computer Engineering courses that CS applied, the course code should be in the form ECE###.\n"
-                                                + "For each course, the prerequisite course need to have a grade of at least C to be registable\n"
-                                                + "Not all courses is available, and not all courses shows the full prerequisite list, since this is a Purdue CS course page.\n"
-                                                + "Concurrent prerequisite should be checked by yourself, this model does not account for it yet.\n"
+                                IO.println("To find information about Purdue CS courses, type in below the course code. The course code should be in the form __###\n"
+                                                + "if the course has two ending 0s, and __##### if the course does not have two ending 0s\n"
+                                                + "the \"__\" part is where the course code is. CS for Computer Science, STAT for statistics, MA for Math\n"
+                                                + "Not all courses is available, and not all courses shows the full prerequisite list.\n"
+                                                + "Concurrent prerequisite should be checked by yourself, this model does not account for it.\n"
                                                 + "To exit this mode, type in \"Exit mode\"");
 
                                 String input = IO.readln("What course do you want to find information about today? ");
@@ -412,7 +407,7 @@ public class System {
                 }
 
                 if (trackPosition == -1) {
-                        return ("Sorry, course " + trackCode + " does not exist. Please try another course.");
+                        return ("Sorry,  " + trackCode + " does not exist. Please try another course.");
                 } else {
                         return listTrack.get(trackPosition).toString();
                 }
